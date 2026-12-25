@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="home">
 
 <!-- ========== NAVIGATION ========== -->
 <nav class="site-nav" id="site-nav">
@@ -21,7 +21,7 @@
       <img src="images/SAGE_Logo.svg" alt="Sage Education Consulting" />
     </a>
 
-    <ul class="nav-links" id="nav-links">
+    <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#blog">Insights</a></li>
       <li class="nav-dropdown">
@@ -60,7 +60,7 @@
   <a href="#blog">Insights</a>
 
   <div class="nav-mobile-group">
-    <a href="#services" class="nav-mobile-parent">Services</a>
+    <a href="#services">Services</a>
     <div class="nav-mobile-sublinks">
       <a href="curriculum-content-strategy.html">Curriculum &amp; Content Strategy</a>
       <a href="vendor-proposal-strategy.html">RFPs, Proposals &amp; Vendor Strategy</a>
@@ -70,7 +70,7 @@
   </div>
 
   <div class="nav-mobile-group">
-    <a href="#who-we-serve" class="nav-mobile-parent">Who We Serve</a>
+    <a href="#who-we-serve">Who We Serve</a>
     <div class="nav-mobile-sublinks">
       <a href="education-vendors.html">Education Vendors</a>
       <a href="education-publishers-edtech-companies.html">Education Publishers &amp; EdTech Companies</a>
@@ -88,7 +88,7 @@
   <div class="container">
     <div class="hero-content">
 
-      <span class="eyebrow hero-eyebrow">Strategic Consulting</span>
+      <span class="eyebrow">Strategic Consulting</span>
 
       <h1 class="hero-headline">
         Expert guidance for<br>
@@ -121,7 +121,7 @@
 <section id="pain-points">
   <div class="container">
 
-    <div class="pain-header">
+    <div class="section-header centered">
       <span class="eyebrow">We Understand</span>
       <h2>The challenges education organizations face</h2>
       <p>From years working inside the sector, we know what keeps you up at night.</p>
@@ -274,7 +274,6 @@
 </section>
 
 
-
 <!-- ========== TESTIMONIALS ========== -->
 <section id="testimonials">
   <div class="container">
@@ -299,12 +298,19 @@
           </blockquote>
         </div>
 
+        <div class="testimonial-slide">
+          <blockquote class="testimonial-quote">
+            Sage taught us how to search for RFPs in our industry and submit proposals. We were very impressed with Lisa Panka's knowledge of our market and her guidance was invaluable.
+          </blockquote>
+        </div>
+
       </div>
     </div>
 
-    <div class="testimonials-dots" id="testimonials-dots">
+    <div class="testimonials-dots">
       <button class="t-dot active" data-index="0"></button>
       <button class="t-dot"        data-index="1"></button>
+      <button class="t-dot"        data-index="2"></button>
     </div>
 
   </div>
@@ -315,63 +321,39 @@
 <!-- Shows the 3 most recent posts. Post 4 (June 2024) lives on blog.html only. -->
 <section id="blog">
   <div class="container">
+    <div class="blog-inner">
 
-    <div class="section-header">
-      <span class="eyebrow">Sage Thoughts</span>
-      <h2>Perspectives on education strategy</h2>
-      <p>Insights on curriculum, EdTech, and the business of education.</p>
-    </div>
+      <div>
+        <div class="section-header">
+          <span class="eyebrow">Sage Thoughts</span>
+          <h2>Perspectives on education strategy</h2>
+          <p>Insights on curriculum, EdTech, and the business of education.</p>
+        </div>
+        <a href="blog.html" class="btn btn-outline-dark">View All Posts</a>
+      </div>
 
-    <div class="blog-grid">
-
-      <!-- POST 1 — most recent -->
-      <article class="blog-card">
-        <div class="blog-card-img">
-          <img src="images/blog1.jpg" alt="Team working together in an office" loading="lazy" />
-          <span class="blog-tag">Leadership</span>
-        </div>
-        <div class="blog-card-body">
-          <p class="blog-meta">January 20, 2025</p>
-          <h3>The Leader's Guide to Effective Delegation</h3>
-          <p>Delegation is a critical skill for any leader. Learn how the "I do, we do, you do" model can transform how your team works.</p>
-          <a href="blog-delegation.html" class="blog-read-more">Read more &rarr;</a>
-        </div>
-      </article>
-
-      <!-- POST 2 -->
-      <article class="blog-card">
-        <div class="blog-card-img">
-          <img src="images/blog2.jpg" alt="Team collaborating around a table" loading="lazy" />
-          <span class="blog-tag">Operations</span>
-        </div>
-        <div class="blog-card-body">
-          <p class="blog-meta">August 7, 2024</p>
-          <h3>Characteristics of Effective Processes</h3>
-          <p>Having ineffective processes can be more frustrating than having none at all. Here are eight characteristics of a process that actually works.</p>
-          <a href="blog-processes.html" class="blog-read-more">Read more &rarr;</a>
-        </div>
-      </article>
-
-      <!-- POST 3 -->
-      <article class="blog-card">
-        <div class="blog-card-img">
-          <img src="images/blog3.jpg" alt="Person drawing a process flowchart" loading="lazy" />
-          <span class="blog-tag">Operations</span>
-        </div>
-        <div class="blog-card-body">
-          <p class="blog-meta">July 1, 2024</p>
-          <h3>Why Should You Establish and Document Processes?</h3>
-          <p>How people in your organization get work done matters just as much as what they produce. Here's why documenting processes is worth the effort.</p>
-          <a href="blog-document-processes.html" class="blog-read-more">Read more &rarr;</a>
-        </div>
-      </article>
+      <ul class="blog-list">
+        <li>
+          <a href="blog-delegation.html">
+            <p class="blog-meta">January 20, 2025</p>
+            <h3>The Leader's Guide to Effective Delegation</h3>
+          </a>
+        </li>
+        <li>
+          <a href="blog-processes.html">
+            <p class="blog-meta">August 7, 2024</p>
+            <h3>Characteristics of Effective Processes</h3>
+          </a>
+        </li>
+        <li>
+          <a href="blog-document-processes.html">
+            <p class="blog-meta">July 1, 2024</p>
+            <h3>Why Should You Establish and Document Processes?</h3>
+          </a>
+        </li>
+      </ul>
 
     </div>
-
-    <div class="blog-footer">
-      <a href="blog.html" class="btn btn-outline-dark">View All Posts</a>
-    </div>
-
   </div>
 </section>
 
@@ -397,14 +379,13 @@
         <p>Whether you have a clear project in mind or you're still figuring out what you need, we'd love to hear from you. Lisa will be in touch within 2 business days.</p>
 
         <div class="contact-details">
-
           <p>✉ info@sageeducon.com</p>
           <p>🌐 sageeducon.com</p>
         </div>
       </div>
 
       <div class="contact-form-wrap">
-        <form action="form-handler.php" method="POST" class="contact-form">
+        <form action="form-handler.php" method="POST">
 
           <div class="form-row">
             <div class="form-group">
@@ -442,7 +423,7 @@
 
           <div class="form-group">
             <label for="message">How can we help?</label>
-            <textarea id="message" name="message" placeholder="Tell us about your organization and what you're working on..."></textarea>
+            <textarea id="message" name="message" placeholder="Tell us about your organization and what you're working on..." required></textarea>
           </div>
 
           <button type="submit" class="form-submit">Send Message</button>
