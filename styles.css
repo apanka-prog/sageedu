@@ -269,11 +269,13 @@ ul { list-style: none; }
 }
 
 .nav-mobile-sublinks {
-  display: flex;
+  display: none;           /* Shown when script.js opens the group */
   flex-direction: column;
   align-items: center;
   gap: 0;
 }
+
+.nav-mobile-group.open .nav-mobile-sublinks { display: flex; }
 
 .nav-mobile .nav-mobile-sublinks a {
   font-family: var(--font-body);
@@ -342,7 +344,8 @@ ul { list-style: none; }
 .nav-mobile > a:first-of-type { margin-top: auto; }
 .nav-mobile > a:last-of-type  { margin-bottom: auto; }
 
-.nav-mobile a {
+.nav-mobile a,
+.nav-mobile-toggle {
   font-family: var(--font-display);
   font-size: 2rem;
   color: var(--cream);
@@ -351,6 +354,27 @@ ul { list-style: none; }
 }
 
 .nav-mobile a:hover { color: var(--earth); }
+
+/* Services / Who We Serve: buttons that open their list of links */
+.nav-mobile-toggle {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: inherit;
+}
+
+/* Same caret as the desktop menu, placed so the word stays centered */
+.nav-mobile-toggle::after {
+  content: '▾';
+  position: absolute;
+  left: 100%;
+  margin-left: 0.25em;
+  color: var(--sage-light);
+  transition: transform var(--transition);
+}
+
+.nav-mobile-group.open .nav-mobile-toggle::after { transform: rotate(180deg); }
 
 .nav-mobile-close {
   position: fixed;
