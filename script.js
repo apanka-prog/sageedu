@@ -25,6 +25,22 @@ navMobile.querySelectorAll('a, .nav-mobile-close').forEach(function(el) {
   });
 });
 
+// Services and Who We Serve open their links when tapped.
+// Opening one closes the other, so the menu stays short.
+const mobileGroups = navMobile.querySelectorAll('.nav-mobile-group');
+
+mobileGroups.forEach(function(group) {
+  group.querySelector('.nav-mobile-toggle').addEventListener('click', function() {
+    const opening = !group.classList.contains('open');
+
+    mobileGroups.forEach(function(other) {
+      const open = other === group && opening;
+      other.classList.toggle('open', open);
+      other.querySelector('.nav-mobile-toggle').setAttribute('aria-expanded', open);
+    });
+  });
+});
+
 
 /* ---- Dropdown menus on touch screens ---- */
 
