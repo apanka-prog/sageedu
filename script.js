@@ -126,6 +126,7 @@ const track = document.getElementById('testimonials-track');
 
 if (track) {
   const dots = document.querySelectorAll('.t-dot');
+  const quotes = track.querySelectorAll('.testimonial-quote');
   let currentSlide = 0;
   let autoSlide;
 
@@ -138,17 +139,25 @@ if (track) {
     });
   }
 
-  // Move to the next slide every 5 seconds, back to the first after the last
-  function startAutoSlide() {
-    autoSlide = setInterval(function() {
-      goToSlide((currentSlide + 1) % dots.length);
-    }, 5000);
+  // Longer quotes stay up longer: 0.4 seconds per word, and at least 10 seconds
+  function readingTime(quote) {
+    const words = quote.textContent.trim().split(/\s+/).length;
+    return Math.max(10000, words * 400);
   }
 
-  // Clicking a dot goes to that slide and restarts the 5 seconds
+  // Move to the next slide once there was time to read this one,
+  // back to the first after the last
+  function startAutoSlide() {
+    autoSlide = setTimeout(function() {
+      goToSlide((currentSlide + 1) % dots.length);
+      startAutoSlide();
+    }, readingTime(quotes[currentSlide]));
+  }
+
+  // Clicking a dot goes to that slide and restarts its reading time
   dots.forEach(function(dot, i) {
     dot.addEventListener('click', function() {
-      clearInterval(autoSlide);
+      clearTimeout(autoSlide);
       goToSlide(i);
       startAutoSlide();
     });

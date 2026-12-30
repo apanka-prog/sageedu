@@ -18,7 +18,7 @@
   --font-display: 'Playfair Display', Georgia, serif;
   --font-body:    'Jost', system-ui, sans-serif;
 
-  --size-hero: clamp(2.75rem, 5.5vw, 5rem);
+  --size-hero: clamp(1.5rem, min(8vw, 1.5rem + 2.5vw), 3.75rem);   /* Keeps "organizations that build" on one line */
   --size-h2:   clamp(1.75rem, 3.5vw, 2.75rem);
   --size-h3:   clamp(1.125rem, 2vw, 1.4rem);
   --size-body: 1.0625rem;
