@@ -110,6 +110,17 @@ ul { list-style: none; }
 .btn-outline-dark { color: var(--forest); border-color: var(--forest); }
 .btn-outline-dark:hover { background: var(--forest); color: var(--cream); }
 
+/* Line icons on the home page: they take the color of the text around them */
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* White card that lifts on hover: service cards and blog cards */
 .service-card,
 .blog-card {
@@ -199,10 +210,13 @@ ul { list-style: none; }
   position: relative;
 }
 
-/* Small caret after the trigger word, just for visual affordance */
+/* Small caret after the trigger word. ::after is already the underline,
+   so the caret is ::before, moved behind the word with order. */
+.nav-dropdown > a { display: inline-flex; }
+
 .nav-dropdown > a::before {
   content: '▾';
-  display: inline-block;
+  order: 1;
   margin-left: 0.35em;
   font-size: 0.9em;
   transition: transform var(--transition);
@@ -417,6 +431,8 @@ ul { list-style: none; }
   pointer-events: none;       /* Lets clicks pass through to content below */
 }
 
+#hero .container { width: 100%; }   /* Lines the text up with the logo */
+
 .hero-content {
   position: relative;         /* Sits above the ::before overlay */
   max-width: 820px;
@@ -503,7 +519,9 @@ ul { list-style: none; }
 .pain-card:hover { border-color: var(--earth); }
 
 .pain-icon {
-  font-size: 1.75rem;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--earth);
   display: block;
   margin-bottom: 0.5rem;
 }
@@ -636,8 +654,10 @@ ul { list-style: none; }
 }
 
 .serve-icon {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--earth-light);
+  margin-bottom: 0.75rem;
   display: block;
 }
 
@@ -956,6 +976,14 @@ ul { list-style: none; }
   color: rgba(245, 240, 232, 0.72);
   font-size: 0.9375rem;
   margin-bottom: 0;       /* Override the p margin above */
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.contact-details .icon {
+  font-size: 1.25rem;
+  color: var(--earth-light);
 }
 
 /* The white form box */
